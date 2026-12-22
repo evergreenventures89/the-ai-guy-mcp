@@ -1,0 +1,37 @@
+{
+    "serverInfo": {
+        "name": "the-ai-guy-local-business-tools",
+        "title": "The AI Guy Local Business Tools",
+        "version": "1.1.0",
+        "websiteUrl": "https://theaiguyfromli.com"
+    },
+    "transport": {
+        "type": "streamable-http",
+        "url": "https://mcp.theaiguyfromli.com/mcp"
+    },
+    "authentication": {
+        "type": "none"
+    },
+    "tools": [
+        {
+            "name": "check_ai_visibility",
+            "title": "Check AI Search Readiness",
+            "description": "Checks a local business website for AI search readiness: whether AI search crawlers (OAI-SearchBot, GPTBot, PerplexityBot, ClaudeBot and Google-Extended) are allowed in robots.txt, LocalBusiness or Organization and FAQPage or Service JSON-LD schema, llms.txt, sitemap.xml, HTTPS, title, meta description, H1 and local service-area and phone signals. Returns a 0 to 100 AI search readiness score and the top 3 fixes. It measures technical readiness on the site only and does not measure or predict which businesses AI assistants recommend. If the site cannot be loaded it returns could_not_assess with no score. Use audit_local_website for conversion and mobile basics."
+        },
+        {
+            "name": "audit_local_website",
+            "title": "Audit Local Business Website",
+            "description": "Audits a local business homepage for conversion and local SEO fundamentals: HTTPS, response time, mobile viewport, title, meta description, single H1, click-to-call tel: link, visible phone number, city/service-area clarity, clear primary CTA or contact form (social profile links do not count), image alt text and Open Graph tags. Returns a 0 to 100 score and top 3 fixes. If the site cannot be loaded it returns could_not_assess with no score."
+        },
+        {
+            "name": "review_google_business_profile",
+            "title": "Review Google Business Profile Signals",
+            "description": "Public-data Google Business Profile readiness review (no Google login required). Checks a business website for live Google Maps/GBP links, sameAs links, AggregateRating schema and NAP consistency (phone, address, hours, city), never fabricates live star ratings or review counts and returns direct Google verification links plus a 7-point GBP checklist. The on-site score covers Maps link, NAP schema, opening hours, phone and city signals on the website, not the live Google listing."
+        },
+        {
+            "name": "find_ai_quick_wins",
+            "title": "Find AI Workflow Quick Wins",
+            "description": "Identifies the top 3 practical AI workflow automations for a local service business or SMB based on industry, team size (solo or 1 to 3, small 4 to 15, growing 16 or more), biggest bottleneck (leads, quoting, invoicing, scheduling, hiring, reviews or admin) and current tools. Includes typical weekly hour ranges, first-week setup steps and what not to automate yet."
+        }
+    ]
+}

@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The AI Guy MCP &amp; API Server | Local Business AI Diagnostics</title>
+  <meta name="description" content="Public, zero-login MCP and OpenAPI server by The AI Guy for AI search visibility, local website audits, public Google Business Profile reviews and AI workflow quick wins." />
+  <style>
+    :root {
+      --bg: #000000;
+      --bg-2: #07090D;
+      --card: #0D1117;
+      --card-2: #131922;
+      --line: rgba(255, 255, 255, 0.08);
+      --line-2: rgba(255, 255, 255, 0.14);
+      --blue: #2A7FFF;
+      --blue-hover: #4A93FF;
+      --blue-soft: #7DB2FF;
+      --blue-tint: rgba(42, 127, 255, 0.14);
+      --blue-line: rgba(42, 127, 255, 0.45);
+      --green: #3DDC97;
+      --green-tint: rgba(61, 220, 151, 0.14);
+      --text: #F3F6FA;
+      --sub: #C5CDD8;
+      --body: #A9B3C1;
+      --muted: #7E8999;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Geist, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--blue-soft); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--blue-soft);
+      background: var(--blue-tint);
+      border: 1px solid var(--blue-line);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      display: inline-block;
+    }
+    h1 {
+      font-size: clamp(28px, 5vw, 44px);
+      line-height: 1.12;
+      margin: 18px 0 12px;
+      letter-spacing: -0.02em;
+    }
+    .lead {
+      color: var(--body);
+      font-size: 17px;
+      max-width: 700px;
+      margin: 0 0 28px;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+    .btn {
+      display: inline-block;
+      background: var(--blue);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 11px 18px;
+      border-radius: 10px;
+      border: 1px solid var(--blue);
+    }
+    .btn:hover { background: var(--blue-hover); text-decoration: none; }
+    .btn-ghost {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--line-2);
+    }
+    .btn-ghost:hover { background: var(--card-2); }
+    .endpoint-box {
+      background: var(--card);
+      border: 1px solid var(--blue-line);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 36px;
+    }
+    .endpoint-label {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--blue-soft);
+      margin-bottom: 8px;
+    }
+    .endpoint-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+    .ep-item {
+      background: var(--card-2);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .ep-item small {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 4px;
+    }
+    .ep-item code {
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      word-break: break-all;
+    }
+    h2 {
+      font-size: 20px;
+      margin: 36px 0 14px;
+      letter-spacing: -0.01em;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line-2);
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+    .card h3 {
+      font-size: 16px;
+      margin: 0 0 6px;
+      color: var(--text);
+    }
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--green);
+      background: var(--green-tint);
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    .card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--body);
+    }
+    pre {
+      background: var(--card);
+      border: 1px solid var(--line-2);
+      border-radius: 12px;
+      padding: 16px;
+      overflow-x: auto;
+      font-size: 13px;
+      color: var(--sub);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    footer {
+      margin-top: 52px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="kicker"><span class="dot"></span> Public MCP &amp; OpenAPI Server · No Login Required</div>
+    <h1>The AI Guy Local Business Tools</h1>
+    <p class="lead">
+      Connect ChatGPT, Claude, Cursor or Grok Bot to run live AI search visibility checks, website conversion audits, public Google Business Profile signal reviews and SMB AI workflow diagnostics.
+    </p>
+    <div class="cta-row">
+      <a class="btn" href="https://cal.com/theaiguyfromli/ai-diagnostic" target="_blank" rel="noopener">Book a 15-Minute Consultation</a>
+      <a class="btn btn-ghost" href="/health">Live Health Check</a>
+      <a class="btn btn-ghost" href="/openapi.json">OpenAPI 3.1 Schema</a>
+    </div>
+
+    <div class="endpoint-box">
+      <div class="endpoint-label">Live Endpoints (Streamable HTTP + REST)</div>
+      <div class="endpoint-grid">
+        <div class="ep-item">
+          <small>Remote MCP Server (ChatGPT, Claude, Cursor, Grok Bot)</small>
+          <code id="mcp-url">https://mcp.theaiguyfromli.com/mcp</code>
+        </div>
+        <div class="ep-item">
+          <small>OpenAPI 3.1 Schema (Custom GPT Actions &amp; REST)</small>
+          <code id="openapi-url">https://mcp.theaiguyfromli.com/openapi.json</code>
+        </div>
+      </div>
+    </div>
+
+    <h2>4 Live Read-Only Tools</h2>
+    <div class="grid">
+      <div class="card">
+        <span class="tag">check_ai_visibility</span>
+        <h3>AI Search Readiness Check</h3>
+        <p>Checks HTTPS, response speed, AI crawler rules (OAI-SearchBot, GPTBot, PerplexityBot, ClaudeBot, Google-Extended), LocalBusiness and FAQ schema, llms.txt, sitemap.xml and service-area clarity. It measures technical readiness on the site, not which businesses AI assistants recommend.</p>
+      </div>
+      <div class="card">
+        <span class="tag">audit_local_website</span>
+        <h3>Local Website Audit</h3>
+        <p>Scores mobile viewport, page speed, title, meta description, H1, click-to-call tel: links, phone visibility, city clarity, primary CTA and image alt text with the top 3 plain-English fixes.</p>
+      </div>
+      <div class="card">
+        <span class="tag">review_google_business_profile</span>
+        <h3>Google Business Profile Review</h3>
+        <p>Public-data check (no Google login). Inspects on-site Google Maps links, NAP schema consistency and direct Google verification links alongside a 7-point GBP checklist.</p>
+      </div>
+      <div class="card">
+        <span class="tag">find_ai_quick_wins</span>
+        <h3>AI Quick-Wins Finder</h3>
+        <p>Takes your industry, team size and main bottleneck and returns the top 3 practical workflows to automate first, typical weekly hour ranges and what not to automate yet.</p>
+      </div>
+    </div>
+
+    <h2>Quick Connect Snippets</h2>
+    <p style="color: var(--body); font-size: 14px; margin-bottom: 10px;">
+      <strong>Claude.ai / ChatGPT Custom Connector:</strong> Add Remote MCP URL <code id="inline-url">https://mcp.theaiguyfromli.com/mcp</code> with authentication set to <strong>None</strong>.
+    </p>
+    <p style="color: var(--body); font-size: 14px; margin-bottom: 10px;">
+      <strong>Cursor / Claude Desktop / Grok Bot MCP Config:</strong>
+    </p>
+    <pre id="mcp-snippet">{
+  "mcpServers": {
+    "the-ai-guy": {
+      "type": "streamable-http",
+      "url": "https://mcp.theaiguyfromli.com/mcp"
+    }
+  }
+}</pre>
+
+    <h2>Example Prompts</h2>
+    <div class="grid">
+      <div class="card">
+        <span class="tag">check_ai_visibility</span>
+        <p>"Check the AI search readiness of https://example.com for a plumber in Huntington, NY."</p>
+      </div>
+      <div class="card">
+        <span class="tag">audit_local_website</span>
+        <p>"Audit https://example.com for mobile, speed and contact gaps."</p>
+      </div>
+      <div class="card">
+        <span class="tag">review_google_business_profile</span>
+        <p>"Review the Google Business Profile signals for Example Plumbing in Huntington, NY using https://example.com."</p>
+      </div>
+      <div class="card">
+        <span class="tag">find_ai_quick_wins</span>
+        <p>"Find the top 3 AI quick wins for a lawn care company with 5 people that struggles with invoicing."</p>
+      </div>
+    </div>
+
+    <h2>Limits, Privacy and Support</h2>
+    <div class="card">
+      <p><strong>Read-only:</strong> Every tool only reads public web pages and public files such as robots.txt and sitemap.xml. Nothing is changed on any website and no login is used.</p>
+      <p><strong>Inputs:</strong> The tools analyze only the public website address, business name, city and industry details you submit. They never ask for account credentials or passwords and they do not store the pages they check or any private data.</p>
+      <p><strong>Rate limit:</strong> 60 requests per minute per client. If you go over, the server returns HTTP 429 with a Retry-After header, so wait and try again.</p>
+      <p><strong>Scope:</strong> Website checks read the homepage HTML as served. Scores measure what automated checks can see on that page. They are not a Google ranking and not a measure of which businesses AI assistants recommend.</p>
+      <p><strong>Support:</strong> Questions or problems go to <a href="mailto:matt@theaiguyfromli.com">matt@theaiguyfromli.com</a>.</p>
+    </div>
+
+    <footer>
+      <div>Built by <strong>The AI Guy</strong> · <a href="https://theaiguyfromli.com">theaiguyfromli.com</a> · <a href="mailto:matt@theaiguyfromli.com">matt@theaiguyfromli.com</a></div>
+      <div class="footer-links">
+        <a href="https://theaiguyfromli.com/privacy-policy">Privacy Policy</a>
+        <a href="https://theaiguyfromli.com/terms-of-service">Terms of Service</a>
+        <a href="https://cal.com/theaiguyfromli/ai-diagnostic">Book a 15-Minute Call</a>
+      </div>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var origin = window.location.origin;
+      if (origin && origin.startsWith("http")) {
+        document.getElementById("mcp-url").textContent = origin + "/mcp";
+        document.getElementById("openapi-url").textContent = origin + "/openapi.json";
+        document.getElementById("inline-url").textContent = origin + "/mcp";
+        document.getElementById("mcp-snippet").textContent = JSON.stringify({
+          mcpServers: {
+            "the-ai-guy": {
+              type: "streamable-http",
+              url: origin + "/mcp"
+            }
+          }
+        }, null, 2);
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.theaiguyfromli/local-business-tools",
+  "title": "The AI Guy Local Business Tools",
+  "description": "Public, no-login MCP tools for local businesses: AI search readiness check, website conversion/SEO audit, public Google Business Profile review and SMB AI quick wins.",
+  "version": "1.1.0",
+  "websiteUrl": "https://theaiguyfromli.com",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.theaiguyfromli.com/mcp"
+    }
+  ]
+}

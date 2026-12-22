@@ -1,0 +1,19 @@
+{
+  "name": "the-ai-guy-mcp",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Unified public MCP (Streamable HTTP) and OpenAPI 3.1 server for The AI Guy local business diagnostics",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@netlify/functions": "^3.1.2",
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.3"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^11.1.15",
+    "undici": "^6.29.2"
+  }
+}
